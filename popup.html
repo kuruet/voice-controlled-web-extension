@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Browser Controller</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+    <div class="popup-container">
+        <!-- Header -->
+        <header class="popup-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎤</span>
+                    <span class="logo-text">Voice Browser</span>
+                </div>
+                <button class="settings-btn" id="settingsBtn" title="Settings">
+                    <span class="settings-icon">⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Voice Control Panel -->
+        <main class="popup-main">
+            <div class="voice-control-section">
+                <div class="mic-controls">
+                    <button class="mic-button" id="micButton">
+                        <span class="mic-icon">🎤</span>
+                        <span class="mic-text" id="micText">Start Listening</span>
+                    </button>
+                    <div class="voice-status" id="voiceStatus">Ready</div>
+                </div>
+
+                <!-- Voice Input Display -->
+                <div class="voice-input-display" id="voiceInputDisplay">
+                    <div class="input-header">
+                        <span class="input-label">Voice Input</span>
+                        <span class="status-indicator" id="statusIndicator">●</span>
+                    </div>
+                    <div class="input-content" id="inputContent">
+                        <p class="placeholder-text">Say a command like "Go to YouTube" or "Search for cats"</p>
+                    </div>
+                </div>
+
+                <!-- Command Result -->
+                <div class="command-result" id="commandResult" style="display: none;">
+                    <div class="result-header">
+                        <span class="result-label">Response</span>
+                    </div>
+                    <div class="result-content" id="resultContent"></div>
+                </div>
+            </div>
+
+            <!-- Quick Commands -->
+            <div class="quick-commands-section">
+                <h3 class="section-title">Quick Commands</h3>
+                <div class="command-grid">
+                    <button class="quick-command-btn" data-command="Go to YouTube">
+                        <span class="command-icon">📺</span>
+                        <span class="command-text">YouTube</span>
+                    </button>
+                    <button class="quick-command-btn" data-command="Search for cats">
+                        <span class="command-icon">🔍</span>
+                        <span class="command-text">Search</span>
+                    </button>
+                    <button class="quick-command-btn" data-command="New tab">
+                        <span class="command-icon">➕</span>
+                        <span class="command-text">New Tab</span>
+                    </button>
+                    <button class="quick-command-btn" data-command="Scroll down">
+                        <span class="command-icon">⬇️</span>
+                        <span class="command-text">Scroll</span>
+                    </button>
+                    <button class="quick-command-btn" data-command="Go back">
+                        <span class="command-icon">⬅️</span>
+                        <span class="command-text">Back</span>
+                    </button>
+                    <button class="quick-command-btn" data-command="Bookmark this page">
+                        <span class="command-icon">🔖</span>
+                        <span class="command-text">Bookmark</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Command Examples -->
+            <div class="examples-section">
+                <h3 class="section-title">Voice Commands</h3>
+                <div class="examples-list">
+                    <div class="example-item">
+                        <span class="example-category">Navigation:</span>
+                        <span class="example-text">"Go to Google", "Open Gmail"</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="example-category">Search:</span>
+                        <span class="example-text">"Search for recipes", "Find JavaScript tutorials"</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="example-category">Tabs:</span>
+                        <span class="example-text">"New tab", "Close tab", "Reload page"</span>
+                    </div>
+                    <div class="example-item">
+                        <span class="example-category">Page:</span>
+                        <span class="example-text">"Scroll down", "Zoom in", "Go back"</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="popup-footer">
+            <div class="footer-content">
+                <button class="footer-btn" id="historyBtn">
+                    <span class="btn-icon">📋</span>
+                    <span class="btn-text">History</span>
+                </button>
+                <button class="footer-btn" id="helpBtn">
+                    <span class="btn-icon">❓</span>
+                    <span class="btn-text">Help</span>
+                </button>
+                <div class="status-info">
+                    <span class="api-status" id="apiStatus">🔴 API Not Set</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Browser Warning -->
+    <div class="browser-warning" id="browserWarning" style="display: none;">
+        <div class="warning-content">
+            <span class="warning-icon">⚠️</span>
+            <div class="warning-text">
+                <strong>Browser Not Supported</strong>
+                <p>Voice recognition requires Chrome or Edge browser with microphone access.</p>
+            </div>
+            <button class="warning-close" id="warningClose">×</button>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Command History</h3>
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="history-list" id="historyList">
+                    <p class="empty-message">No commands yet. Start speaking to see your history!</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clearHistoryBtn">Clear History</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Voice Commands Help</h3>
+                <button class="modal-close" id="helpModalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-content">
+                    <h4>Getting Started</h4>
+                    <ol>
+                        <li>Click the microphone button to start listening</li>
+                        <li>Speak your command clearly</li>
+                        <li>Wait for the confirmation</li>
+                    </ol>
+
+                    <h4>Navigation Commands</h4>
+                    <ul>
+                        <li>"Go to [website]" - Navigate to a website</li>
+                        <li>"Open [site]" - Open a specific site</li>
+                        <li>"Visit [URL]" - Navigate to a URL</li>
+                    </ul>
+
+                    <h4>Search Commands</h4>
+                    <ul>
+                        <li>"Search for [query]" - Search on Google</li>
+                        <li>"Find [query]" - Search for something</li>
+                        <li>"Look up [query]" - Search for information</li>
+                    </ul>
+
+                    <h4>Tab Management</h4>
+                    <ul>
+                        <li>"New tab" - Open a new tab</li>
+                        <li>"Close tab" - Close current tab</li>
+                        <li>"Reload page" - Refresh the page</li>
+                        <li>"Go back" - Navigate back</li>
+                        <li>"Go forward" - Navigate forward</li>
+                    </ul>
+
+                    <h4>Page Actions</h4>
+                    <ul>
+                        <li>"Scroll down/up" - Scroll the page</li>
+                        <li>"Zoom in/out" - Adjust zoom level</li>
+                        <li>"Bookmark this page" - Save bookmark</li>
+                        <li>"Show bookmarks" - Open bookmarks</li>
+                    </ul>
+
+                    <h4>Tips</h4>
+                    <ul>
+                        <li>Speak clearly and at a normal pace</li>
+                        <li>Use natural language - the AI understands context</li>
+                        <li>Wait for the "listening" indicator before speaking</li>
+                        <li>Configure your OpenAI API key in settings for better recognition</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
